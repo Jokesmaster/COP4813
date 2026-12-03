@@ -1,6 +1,7 @@
 const stages = {
     networking: {
         name: "Networking",
+
         description:
             "Diagnose connectivity, addressing, Wi-Fi, DNS, and common network problems.",
 
@@ -18,7 +19,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Hardware / Physical Layer Check",
+                type:
+                    "Hardware / Physical Layer Check",
 
                 why:
                     "Because other computers are online, the overall network is probably functioning. The problem is more likely local to this computer.",
@@ -43,7 +45,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Hardware Check",
+                type:
+                    "Hardware Check",
 
                 why:
                     "No link light can indicate that the computer is not establishing a physical connection with the network.",
@@ -68,7 +71,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Software / IP Configuration Check",
+                type:
+                    "Software / IP Configuration Check",
 
                 why:
                     "Windows may assign an APIPA address beginning with 169.254 when it cannot obtain an IP address from a DHCP server.",
@@ -93,7 +97,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Software / Command-Line Check",
+                type:
+                    "Software / Command-Line Check",
 
                 why:
                     "The ipconfig command displays network adapter information including IPv4 addresses and default gateways.",
@@ -118,7 +123,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Software / Name Resolution Check",
+                type:
+                    "Software / Name Resolution Check",
 
                 why:
                     "If network connectivity works but domain names do not resolve, DNS is a likely problem.",
@@ -143,7 +149,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Wireless Configuration Check",
+                type:
+                    "Wireless Configuration Check",
 
                 why:
                     "Because Ethernet works, general internet access is available. The problem is likely isolated to the wireless adapter or configuration.",
@@ -168,7 +175,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Network Connectivity Test",
+                type:
+                    "Network Connectivity Test",
 
                 why:
                     "Ping sends ICMP echo requests to help determine whether another device can be reached across the network.",
@@ -193,7 +201,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Scope Identification",
+                type:
+                    "Scope Identification",
 
                 why:
                     "When several devices fail at once, the issue is more likely to involve shared infrastructure than one individual computer.",
@@ -218,7 +227,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Wireless Signal Check",
+                type:
+                    "Wireless Signal Check",
 
                 why:
                     "Wireless signals weaken with distance and can be affected by walls, interference, and physical obstacles.",
@@ -243,7 +253,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Infrastructure Escalation",
+                type:
+                    "Infrastructure Escalation",
 
                 why:
                     "The local computer and cable have already been checked, so the next logical troubleshooting area is upstream network infrastructure.",
@@ -257,8 +268,11 @@ const stages = {
         ]
     },
 
+
     hardware: {
-        name: "Computer Hardware",
+        name:
+            "Computer Hardware",
+
         description:
             "Troubleshoot power, storage, memory, overheating, displays, and physical components.",
 
@@ -276,7 +290,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Physical Power Check",
+                type:
+                    "Physical Power Check",
 
                 why:
                     "Before opening the computer or replacing components, verify that electrical power is actually reaching the system.",
@@ -301,7 +316,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Display Hardware Check",
+                type:
+                    "Display Hardware Check",
 
                 why:
                     "The computer may be operating normally while the display itself is disconnected, powered off, or using the wrong input.",
@@ -326,7 +342,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Internal Hardware Check",
+                type:
+                    "Internal Hardware Check",
 
                 why:
                     "Improperly seated memory can cause crashes, boot failures, and instability.",
@@ -351,7 +368,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Thermal Hardware Check",
+                type:
+                    "Thermal Hardware Check",
 
                 why:
                     "Modern CPUs and GPUs may throttle or shut down to protect themselves when temperatures become unsafe.",
@@ -376,7 +394,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Storage Hardware Check",
+                type:
+                    "Storage Hardware Check",
 
                 why:
                     "Unusual mechanical noises combined with inaccessible data can indicate an imminent drive failure.",
@@ -401,7 +420,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Hardware Isolation Test",
+                type:
+                    "Hardware Isolation Test",
 
                 why:
                     "Testing the same device in another port helps isolate whether the peripheral or original port is causing the issue.",
@@ -426,7 +446,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Hardware Safety",
+                type:
+                    "Hardware Safety",
 
                 why:
                     "Electrostatic discharge may damage sensitive components even when the discharge is too small for a person to feel.",
@@ -451,7 +472,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Internal Hardware Installation Check",
+                type:
+                    "Internal Hardware Installation Check",
 
                 why:
                     "High-powered graphics cards often require both a secure PCIe connection and separate power connectors.",
@@ -476,7 +498,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Storage Capacity Check",
+                type:
+                    "Storage Capacity Check",
 
                 why:
                     "The drive may simply contain unnecessary files rather than being physically defective.",
@@ -501,7 +524,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Hardware Isolation Technique",
+                type:
+                    "Hardware Isolation Technique",
 
                 why:
                     "Known-good components allow technicians to compare behavior and isolate defective hardware.",
@@ -515,8 +539,11 @@ const stages = {
         ]
     },
 
+
     operatingSystems: {
-        name: "Operating Systems",
+        name:
+            "Operating Systems",
+
         description:
             "Diagnose Windows problems, applications, processes, updates, storage, and system settings.",
 
@@ -534,7 +561,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Software / Process Check",
+                type:
+                    "Software / Process Check",
 
                 why:
                     "A single frozen application can often be terminated without restarting the entire computer.",
@@ -559,7 +587,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Software Resource Check",
+                type:
+                    "Software Resource Check",
 
                 why:
                     "High memory utilization can cause paging and significant system slowdown.",
@@ -584,7 +613,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Driver Troubleshooting",
+                type:
+                    "Driver Troubleshooting",
 
                 why:
                     "A newly installed incompatible or defective driver can cause instability.",
@@ -609,7 +639,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "System Administration Tool",
+                type:
+                    "System Administration Tool",
 
                 why:
                     "Device Manager displays detected hardware and provides information about drivers and device errors.",
@@ -634,7 +665,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Operating System Maintenance",
+                type:
+                    "Operating System Maintenance",
 
                 why:
                     "Windows provides tools specifically designed to locate and remove temporary or unnecessary files.",
@@ -659,7 +691,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "User Profile Isolation",
+                type:
+                    "User Profile Isolation",
 
                 why:
                     "Different behavior between accounts suggests the computer itself is functional and the problem may be tied to user-specific configuration.",
@@ -684,7 +717,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "System Maintenance",
+                type:
+                    "System Maintenance",
 
                 why:
                     "Operating system updates frequently address vulnerabilities and software defects.",
@@ -709,7 +743,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Startup Performance Check",
+                type:
+                    "Startup Performance Check",
 
                 why:
                     "Unnecessary startup programs consume system resources and can lengthen startup time.",
@@ -734,7 +769,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "System Protection",
+                type:
+                    "System Protection",
 
                 why:
                     "Backups reduce the risk of permanent data loss if troubleshooting or upgrades cause unexpected problems.",
@@ -759,7 +795,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Operating System Service Check",
+                type:
+                    "Operating System Service Check",
 
                 why:
                     "Windows Services allows administrators to inspect and control background services.",
@@ -773,8 +810,11 @@ const stages = {
         ]
     },
 
+
     peripherals: {
-        name: "Printers & Peripherals",
+        name:
+            "Printers & Peripherals",
+
         description:
             "Troubleshoot printers, scanners, USB devices, audio equipment, and other peripherals.",
 
@@ -792,7 +832,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Printer Software Check",
+                type:
+                    "Printer Software Check",
 
                 why:
                     "A stuck print job can block all other documents in the queue.",
@@ -817,7 +858,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Printer Hardware / Connectivity Check",
+                type:
+                    "Printer Hardware / Connectivity Check",
 
                 why:
                     "If all users are affected, the issue likely involves the printer itself or its network connection.",
@@ -842,7 +884,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Issue Scope Identification",
+                type:
+                    "Issue Scope Identification",
 
                 why:
                     "Because other users can print successfully, the printer and shared infrastructure are probably operating.",
@@ -867,7 +910,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Peripheral Isolation Check",
+                type:
+                    "Peripheral Isolation Check",
 
                 why:
                     "The webcam works elsewhere, which indicates that the peripheral itself is probably functional.",
@@ -892,7 +936,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Audio Configuration Check",
+                type:
+                    "Audio Configuration Check",
 
                 why:
                     "Many audio problems result from mute settings or the wrong playback device being selected.",
@@ -917,7 +962,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Peripheral Connectivity Check",
+                type:
+                    "Peripheral Connectivity Check",
 
                 why:
                     "The scanning application cannot communicate with hardware that is disconnected or missing a proper driver.",
@@ -942,7 +988,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Peripheral Hardware Check",
+                type:
+                    "Peripheral Hardware Check",
 
                 why:
                     "Wireless peripherals frequently fail because of depleted batteries, disabled power switches, or disconnected receivers.",
@@ -967,7 +1014,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Printer Output Quality Check",
+                type:
+                    "Printer Output Quality Check",
 
                 why:
                     "Successful communication means the problem is more likely related to consumables or the printer's imaging hardware.",
@@ -992,7 +1040,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Verification Step",
+                type:
+                    "Verification Step",
 
                 why:
                     "Troubleshooting is not complete until the technician confirms that the original problem is resolved.",
@@ -1017,7 +1066,8 @@ const stages = {
 
                 answer: 0,
 
-                type: "Hardware Isolation Check",
+                type:
+                    "Hardware Isolation Check",
 
                 why:
                     "Moving the same device to another port changes the behavior, which points toward the original port rather than the peripheral.",
@@ -1108,6 +1158,12 @@ const returnStagesButton =
 const replayStageButton =
     document.getElementById("replayStageButton");
 
+const stageRankArt =
+    document.getElementById("stageRankArt");
+
+const overallRankArt =
+    document.getElementById("overallRankArt");
+
 
 let currentStageKey = null;
 let currentQuestionIndex = 0;
@@ -1133,13 +1189,79 @@ const answerLetters = [
 
 
 /*
-    TERMINAL ANIMATION FUNCTIONS
+    ASCII RANK SYSTEM
+*/
+
+const rankArtIds = {
+    "TECHNICIAN IN TRAINING":
+        "art-training",
+
+    "IT TECHNICIAN IN TRAINING":
+        "art-training",
+
+    "JUNIOR TECHNICIAN":
+        "art-junior",
+
+    "JUNIOR IT TECHNICIAN":
+        "art-junior",
+
+    "TECHNICIAN":
+        "art-technician",
+
+    "IT TECHNICIAN":
+        "art-technician",
+
+    "ADVANCED TECHNICIAN":
+        "art-advanced",
+
+    "ADVANCED IT TECHNICIAN":
+        "art-advanced",
+
+    "IT SPECIALIST":
+        "art-specialist",
+
+    "SENIOR IT SPECIALIST":
+        "art-senior",
+
+    "ROOT ADMINISTRATOR":
+        "art-root"
+};
+
+
+function getRankArt(rank) {
+    const id =
+        rankArtIds[rank];
+
+    if (!id) {
+        return "[ ASCII PROFILE UNAVAILABLE ]";
+    }
+
+    const element =
+        document.getElementById(id);
+
+    if (!element) {
+        return "[ ASCII PROFILE UNAVAILABLE ]";
+    }
+
+    return element.textContent
+        .replace(/^\n/, "")
+        .replace(/\n\s*$/, "");
+}
+
+
+/*
+    TERMINAL ANIMATION
 */
 
 function sleep(milliseconds) {
-    return new Promise(function (resolve) {
-        setTimeout(resolve, milliseconds);
-    });
+    return new Promise(
+        function (resolve) {
+            setTimeout(
+                resolve,
+                milliseconds
+            );
+        }
+    );
 }
 
 
@@ -1170,14 +1292,50 @@ async function typeText(
 }
 
 
+async function typeArt(
+    element,
+    art,
+    animationNumber
+) {
+    element.textContent = "";
+
+    for (
+        let character = 0;
+        character < art.length;
+        character++
+    ) {
+        if (
+            animationNumber !== animationID
+        ) {
+            return;
+        }
+
+        element.textContent +=
+            art[character];
+
+        /*
+            New lines get a tiny pause so the
+            image feels like the terminal is
+            drawing it line-by-line.
+        */
+
+        if (
+            art[character] === "\n"
+        ) {
+            await sleep(12);
+        } else {
+            await sleep(1);
+        }
+    }
+}
+
+
 async function typeSystemMessages(
     element,
     messages,
-    speed = 12
+    speed = 12,
+    animationNumber = animationID
 ) {
-    const thisAnimation =
-        animationID;
-
     element.innerHTML = "";
 
     for (
@@ -1186,7 +1344,7 @@ async function typeSystemMessages(
         messageIndex++
     ) {
         if (
-            thisAnimation !== animationID
+            animationNumber !== animationID
         ) {
             return;
         }
@@ -1200,7 +1358,7 @@ async function typeSystemMessages(
             line,
             messages[messageIndex],
             speed,
-            thisAnimation
+            animationNumber
         );
 
         await sleep(100);
@@ -1242,7 +1400,7 @@ function shuffleArray(array) {
 
 
 /*
-    MODULE SELECTION
+    MODULE SELECT SCREEN
 */
 
 function renderStageSelection() {
@@ -1254,6 +1412,7 @@ function renderStageSelection() {
             const stage =
                 stages[key];
 
+
             const card =
                 document.createElement(
                     "article"
@@ -1262,6 +1421,7 @@ function renderStageSelection() {
             card.classList.add(
                 "stage-card"
             );
+
 
             if (
                 completedStages[key]
@@ -1365,6 +1525,7 @@ function renderStageSelection() {
         }
     );
 
+
     checkOverallCompletion();
 }
 
@@ -1408,6 +1569,13 @@ function startStage(stageKey) {
         false;
 
 
+    stageRankArt.textContent =
+        "";
+
+    overallRankArt.textContent =
+        "";
+
+
     stageName.textContent =
         stages[stageKey]
             .name
@@ -1421,7 +1589,7 @@ function startStage(stageKey) {
 
 
 /*
-    DISPLAY QUESTION WITH TYPING EFFECT
+    DISPLAY QUESTION
 */
 
 async function displayQuestion() {
@@ -1429,6 +1597,7 @@ async function displayQuestion() {
 
     const thisAnimation =
         animationID;
+
 
     const stage =
         stages[currentStageKey];
@@ -1473,7 +1642,8 @@ async function displayQuestion() {
                 index
             ) {
                 return {
-                    text: choice,
+                    text:
+                        choice,
 
                     correct:
                         index ===
@@ -1537,8 +1707,7 @@ async function displayQuestion() {
 
     for (
         let index = 0;
-        index <
-        displayedAnswers.length;
+        index < displayedAnswers.length;
         index++
     ) {
         if (
@@ -1606,7 +1775,7 @@ async function displayQuestion() {
 
 
 /*
-    COMMAND TERMINAL
+    COMMAND INPUT
 */
 
 function submitCommand(command) {
@@ -1622,6 +1791,10 @@ function submitCommand(command) {
         return;
     }
 
+
+    /*
+        Secret Easter Egg
+    */
 
     if (
         normalized ===
@@ -1711,7 +1884,7 @@ function submitCommand(command) {
 
 
 /*
-    CHECK ANSWER AND ANIMATE RESPONSE
+    CHECK ANSWER
 */
 
 async function evaluateAnswer(
@@ -1756,7 +1929,6 @@ async function evaluateAnswer(
             line,
             index
         ) {
-
             if (
                 displayedAnswers[index]
                     .correct
@@ -1790,7 +1962,7 @@ async function evaluateAnswer(
             Math.max(
                 0,
                 (stageStreak - 1) *
-                    10
+                10
             );
 
 
@@ -1805,7 +1977,6 @@ async function evaluateAnswer(
 
         const successMessage =
             streakBonus > 0
-
                 ? "[SUCCESS] CORRECT RESPONSE | +100 POINTS | +" +
                   streakBonus +
                   " STREAK BONUS"
@@ -1821,6 +1992,7 @@ async function evaluateAnswer(
         );
 
     } else {
+
         stageStreak =
             0;
 
@@ -1966,6 +2138,7 @@ function nextQuestion() {
         totalQuestions
     ) {
         displayQuestion();
+
     } else {
         finishStage();
     }
@@ -1973,11 +2146,14 @@ function nextQuestion() {
 
 
 /*
-    FINISH MODULE
+    STAGE COMPLETE
 */
 
-function finishStage() {
+async function finishStage() {
     animationID++;
+
+    const currentAnimation =
+        animationID;
 
 
     const stage =
@@ -2028,6 +2204,12 @@ function finishStage() {
         false;
 
 
+    const rank =
+        determineStageRank(
+            accuracy
+        );
+
+
     document.getElementById(
         "stageResultTitle"
     ).textContent =
@@ -2065,14 +2247,26 @@ function finishStage() {
     document.getElementById(
         "stageRank"
     ).textContent =
-        determineStageRank(
-            accuracy
-        );
+        rank;
+
+
+    stageRankArt.textContent =
+        "";
+
+
+    await sleep(300);
+
+
+    await typeArt(
+        stageRankArt,
+        getRankArt(rank),
+        currentAnimation
+    );
 }
 
 
 /*
-    MODULE RANK
+    STAGE ACCESS LEVELS
 */
 
 function determineStageRank(
@@ -2107,7 +2301,7 @@ function determineStageRank(
 
 
 /*
-    RETURN TO MODULE SELECTION
+    RETURN TO MODULE SELECT
 */
 
 function returnToStages() {
@@ -2129,7 +2323,7 @@ function returnToStages() {
 
 
 /*
-    CHECK IF ALL MODULES ARE COMPLETE
+    CHECK FOR FULL GAME COMPLETION
 */
 
 function checkOverallCompletion() {
@@ -2159,12 +2353,16 @@ function checkOverallCompletion() {
 
 
 /*
-    FINAL RESULTS
+    FINAL REPORT
 */
 
-function showOverallResults() {
+async function showOverallResults() {
     overallResults.hidden =
         false;
+
+
+    const currentAnimation =
+        ++animationID;
 
 
     const container =
@@ -2246,6 +2444,12 @@ function showOverallResults() {
         );
 
 
+    const rank =
+        determineOverallRank(
+            overallAccuracyValue
+        );
+
+
     document.getElementById(
         "overallAccuracy"
     ).textContent =
@@ -2256,14 +2460,26 @@ function showOverallResults() {
     document.getElementById(
         "overallRank"
     ).textContent =
-        determineOverallRank(
-            overallAccuracyValue
-        );
+        rank;
+
+
+    overallRankArt.textContent =
+        "";
+
+
+    await sleep(300);
+
+
+    await typeArt(
+        overallRankArt,
+        getRankArt(rank),
+        currentAnimation
+    );
 }
 
 
 /*
-    FINAL RANK
+    FINAL ACCESS LEVELS
 */
 
 function determineOverallRank(
@@ -2298,7 +2514,7 @@ function determineOverallRank(
 
 
 /*
-    SECRET EASTER EGG
+    SECRET BYPASS TEST
 */
 
 async function activateBypass() {
@@ -2331,7 +2547,8 @@ async function activateBypass() {
             "Completing training modules...",
             "[ACCESS GRANTED]"
         ],
-        15
+        15,
+        bypassAnimation
     );
 
 
@@ -2439,6 +2656,22 @@ async function activateBypass() {
     overallResults.prepend(
         message
     );
+
+
+    overallRankArt.textContent =
+        "";
+
+
+    await sleep(350);
+
+
+    await typeArt(
+        overallRankArt,
+        getRankArt(
+            "ROOT ADMINISTRATOR"
+        ),
+        bypassAnimation
+    );
 }
 
 
@@ -2462,7 +2695,7 @@ commandInput.addEventListener(
 
 
 /*
-    BUTTON EVENTS
+    BUTTONS
 */
 
 nextButton.addEventListener(
@@ -2494,7 +2727,7 @@ replayStageButton.addEventListener(
 
 
 /*
-    INITIALIZE GAME
+    START GAME
 */
 
 renderStageSelection();
