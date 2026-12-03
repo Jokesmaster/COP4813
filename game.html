@@ -6,11 +6,11 @@
 
     <meta
         name="description"
-        content="Educational IT troubleshooting game for COP4813."
+        content="Terminal-style educational IT troubleshooting game for COP4813."
     >
     <meta name="author" content="Ethan Pierce">
 
-    <title>IT Troubleshooter | COP4813</title>
+    <title>IT Troubleshooter Terminal | COP4813</title>
 
     <link rel="stylesheet" href="game.css">
 </head>
@@ -19,7 +19,7 @@
 
     <header>
         <h1>IT Troubleshooter</h1>
-        <p>COP4813 Educational Game Prototype</p>
+        <p>Interactive Technician Training Terminal</p>
     </header>
 
     <nav aria-label="Main navigation">
@@ -33,111 +33,344 @@
 
     <main>
 
-        <section class="game-intro">
-            <h2>How to Play</h2>
+        <div class="terminal-window">
 
-            <p>
-                You will be given 10 common IT troubleshooting scenarios.
-                Choose the solution you think should be tried first.
-            </p>
+            <div class="terminal-titlebar">
 
-            <ul>
-                <li>Each correct answer earns 100 points.</li>
-                <li>Your streak increases when you answer correctly.</li>
-                <li>Wrong answers reset your streak.</li>
-                <li>Your final score will be displayed after 10 questions.</li>
-            </ul>
-        </section>
-
-        <section class="game-board">
-
-            <div class="score-panel">
-                <div>
-                    <span class="score-label">Score</span>
-                    <span id="score">0</span>
+                <div class="terminal-title">
+                    <span class="terminal-icon">&gt;_</span>
+                    IT Troubleshooter Terminal
                 </div>
 
-                <div>
-                    <span class="score-label">Question</span>
-                    <span id="questionNumber">1 / 10</span>
+                <div class="window-buttons">
+                    <span>─</span>
+                    <span>□</span>
+                    <span>×</span>
                 </div>
 
-                <div>
-                    <span class="score-label">Streak</span>
-                    <span id="streak">0</span>
-                </div>
             </div>
 
-            <div id="questionCard" class="question-card">
-                <p class="scenario-label">Troubleshooting Scenario</p>
+            <div class="terminal-body">
 
-                <h2 id="questionText">
-                    Press Start Game to begin.
-                </h2>
+                <section class="terminal-section intro-section">
 
-                <div id="answerContainer" class="answer-grid">
-                </div>
-            </div>
+                    <p class="terminal-line">
+                        Microsoft Windows [Version 10.0.26100]
+                    </p>
 
-            <div
-                id="feedback"
-                class="feedback"
-                aria-live="polite"
-            >
-            </div>
+                    <p class="terminal-line">
+                        (c) Ethan Pierce. COP4813 Training Environment.
+                    </p>
 
-            <div class="game-controls">
-                <button id="startButton" type="button">
-                    Start Game
-                </button>
+                    <p class="terminal-line terminal-success">
+                        SYSTEM STATUS: ONLINE
+                    </p>
 
-                <button
-                    id="nextButton"
-                    type="button"
+                    <p class="terminal-line">
+                        Loading IT Troubleshooter v2.0...
+                    </p>
+
+                    <p class="terminal-line">
+                        4 training modules detected.
+                    </p>
+
+                    <div class="terminal-divider">
+                        ==========================================
+                    </div>
+
+                    <h2>TRAINING INSTRUCTIONS</h2>
+
+                    <p>
+                        Complete four IT troubleshooting stages.
+                        Each stage contains 10 scenarios.
+                    </p>
+
+                    <p>
+                        For each question, type:
+                    </p>
+
+                    <div class="command-example">
+                        A, B, C, or D
+                    </div>
+
+                    <p>
+                        Then press <strong>ENTER</strong>.
+                    </p>
+
+                    <p>
+                        Correct answers earn 100 points plus a streak bonus.
+                        Technician notes explain why the answer is correct,
+                        how to perform the check, and what should happen next.
+                    </p>
+
+                </section>
+
+                <section id="stageSelection" class="terminal-section">
+
+                    <div class="terminal-prompt-title">
+                        C:\IT-TRAINING&gt; select-module
+                    </div>
+
+                    <h2>AVAILABLE TRAINING MODULES</h2>
+
+                    <div id="stageCards" class="stage-grid">
+                    </div>
+
+                </section>
+
+                <section id="gameBoard" class="terminal-section" hidden>
+
+                    <div class="stage-header">
+
+                        <div>
+                            <p class="terminal-muted">
+                                ACTIVE MODULE
+                            </p>
+
+                            <h2 id="stageName">
+                                NETWORKING
+                            </h2>
+                        </div>
+
+                        <button
+                            id="exitStageButton"
+                            class="terminal-button danger-button"
+                            type="button"
+                        >
+                            EXIT MODULE
+                        </button>
+
+                    </div>
+
+                    <div class="terminal-stats">
+
+                        <div>
+                            SCORE
+                            <strong id="score">0</strong>
+                        </div>
+
+                        <div>
+                            QUESTION
+                            <strong id="questionNumber">1 / 10</strong>
+                        </div>
+
+                        <div>
+                            STREAK
+                            <strong id="streak">0</strong>
+                        </div>
+
+                        <div>
+                            BEST
+                            <strong id="bestStreak">0</strong>
+                        </div>
+
+                    </div>
+
+                    <div class="progress-track">
+                        <div
+                            id="progressBar"
+                            class="progress-bar"
+                        ></div>
+                    </div>
+
+                    <div class="question-terminal">
+
+                        <p id="questionCategory" class="terminal-muted">
+                            NETWORK DIAGNOSTIC
+                        </p>
+
+                        <p class="question-prefix">
+                            C:\IT-TRAINING\QUESTION&gt;
+                        </p>
+
+                        <h2 id="questionText">
+                            Loading diagnostic...
+                        </h2>
+
+                        <div
+                            id="answerContainer"
+                            class="terminal-answers"
+                        >
+                        </div>
+
+                    </div>
+
+                    <div class="command-entry">
+
+                        <label for="commandInput">
+                            C:\IT-TRAINING&gt;
+                        </label>
+
+                        <input
+                            id="commandInput"
+                            type="text"
+                            autocomplete="off"
+                            spellcheck="false"
+                            maxlength="40"
+                            placeholder="Enter A, B, C, or D"
+                        >
+
+                    </div>
+
+                    <p class="command-hint">
+                        Type your answer and press ENTER.
+                    </p>
+
+                    <div
+                        id="feedback"
+                        class="terminal-feedback"
+                        aria-live="polite"
+                    >
+                    </div>
+
+                    <div
+                        id="lessonPanel"
+                        class="lesson-panel"
+                        hidden
+                    >
+
+                        <p class="terminal-prompt-title">
+                            C:\IT-TRAINING&gt; diagnostic-report
+                        </p>
+
+                        <h3>TECHNICIAN NOTES</h3>
+
+                        <div class="lesson-item">
+                            <strong>[CHECK TYPE]</strong>
+                            <p id="checkType"></p>
+                        </div>
+
+                        <div class="lesson-item">
+                            <strong>[WHY]</strong>
+                            <p id="whyText"></p>
+                        </div>
+
+                        <div class="lesson-item">
+                            <strong>[HOW TO CHECK]</strong>
+                            <p id="howText"></p>
+                        </div>
+
+                        <div class="lesson-item">
+                            <strong>[NEXT STEP]</strong>
+                            <p id="nextStepText"></p>
+                        </div>
+
+                    </div>
+
+                    <div class="game-controls">
+
+                        <button
+                            id="nextButton"
+                            class="terminal-button"
+                            type="button"
+                            hidden
+                        >
+                            CONTINUE
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <section
+                    id="stageResults"
+                    class="terminal-section"
                     hidden
                 >
-                    Next Question
-                </button>
 
-                <button
-                    id="restartButton"
-                    type="button"
+                    <p class="terminal-success">
+                        MODULE COMPLETE
+                    </p>
+
+                    <h2 id="stageResultTitle">
+                        NETWORKING STAGE COMPLETE
+                    </h2>
+
+                    <div class="result-grid">
+
+                        <div>
+                            SCORE
+                            <strong id="stageFinalScore">0</strong>
+                        </div>
+
+                        <div>
+                            CORRECT
+                            <strong id="stageCorrect">0 / 10</strong>
+                        </div>
+
+                        <div>
+                            ACCURACY
+                            <strong id="stageAccuracy">0%</strong>
+                        </div>
+
+                        <div>
+                            BEST STREAK
+                            <strong id="stageBestStreak">0</strong>
+                        </div>
+
+                    </div>
+
+                    <p class="rank-line">
+                        TECHNICIAN RANK:
+                        <strong id="stageRank">
+                            Technician in Training
+                        </strong>
+                    </p>
+
+                    <div class="game-controls">
+
+                        <button
+                            id="returnStagesButton"
+                            class="terminal-button"
+                            type="button"
+                        >
+                            MODULE SELECT
+                        </button>
+
+                        <button
+                            id="replayStageButton"
+                            class="terminal-button"
+                            type="button"
+                        >
+                            REPLAY MODULE
+                        </button>
+
+                    </div>
+
+                </section>
+
+                <section
+                    id="overallResults"
+                    class="terminal-section"
                     hidden
                 >
-                    Play Again
-                </button>
+
+                    <p class="terminal-success">
+                        ALL TRAINING MODULES COMPLETE
+                    </p>
+
+                    <h2>FINAL TECHNICIAN REPORT</h2>
+
+                    <div id="overallStageResults">
+                    </div>
+
+                    <div class="overall-score-box">
+
+                        <span>OVERALL ACCURACY</span>
+                        <strong id="overallAccuracy">0%</strong>
+
+                        <span>FINAL RANK</span>
+                        <strong id="overallRank">
+                            IT Technician
+                        </strong>
+
+                    </div>
+
+                </section>
+
             </div>
 
-        </section>
-
-        <section
-            id="resultsSection"
-            class="results-section"
-            hidden
-        >
-            <h2>Game Complete</h2>
-
-            <p class="final-score">
-                Final Score:
-                <span id="finalScore">0</span>
-                / 1000
-            </p>
-
-            <p>
-                Correct Answers:
-                <strong id="correctAnswers">0</strong>
-            </p>
-
-            <p>
-                Incorrect Answers:
-                <strong id="incorrectAnswers">0</strong>
-            </p>
-
-            <p>
-                Rank:
-                <strong id="playerRank">Beginner</strong>
-            </p>
-        </section>
+        </div>
 
     </main>
 
