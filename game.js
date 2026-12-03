@@ -1120,6 +1120,8 @@ let correctAnswers = 0;
 let displayedAnswers = [];
 let questionAnswered = false;
 
+let animationID = 0;
+
 const completedStages = {};
 
 const answerLetters = [
@@ -1130,158 +1132,349 @@ const answerLetters = [
 ];
 
 
+/*
+    TERMINAL ANIMATION FUNCTIONS
+*/
+
+function sleep(milliseconds) {
+    return new Promise(function (resolve) {
+        setTimeout(resolve, milliseconds);
+    });
+}
+
+
+async function typeText(
+    element,
+    text,
+    speed = 10,
+    animationNumber = animationID
+) {
+    element.textContent = "";
+
+    for (
+        let character = 0;
+        character < text.length;
+        character++
+    ) {
+        if (
+            animationNumber !== animationID
+        ) {
+            return;
+        }
+
+        element.textContent +=
+            text[character];
+
+        await sleep(speed);
+    }
+}
+
+
+async function typeSystemMessages(
+    element,
+    messages,
+    speed = 12
+) {
+    const thisAnimation =
+        animationID;
+
+    element.innerHTML = "";
+
+    for (
+        let messageIndex = 0;
+        messageIndex < messages.length;
+        messageIndex++
+    ) {
+        if (
+            thisAnimation !== animationID
+        ) {
+            return;
+        }
+
+        const line =
+            document.createElement("div");
+
+        element.appendChild(line);
+
+        await typeText(
+            line,
+            messages[messageIndex],
+            speed,
+            thisAnimation
+        );
+
+        await sleep(100);
+    }
+}
+
+
+/*
+    RANDOMIZE ANSWERS
+*/
+
 function shuffleArray(array) {
-    const shuffled = [...array];
+    const shuffled =
+        [...array];
 
-    for (let i = shuffled.length - 1; i > 0; i--) {
+    for (
+        let i = shuffled.length - 1;
+        i > 0;
+        i--
+    ) {
         const randomIndex =
-            Math.floor(Math.random() * (i + 1));
+            Math.floor(
+                Math.random() *
+                (i + 1)
+            );
 
-        const temporary = shuffled[i];
+        const temporary =
+            shuffled[i];
 
-        shuffled[i] = shuffled[randomIndex];
-        shuffled[randomIndex] = temporary;
+        shuffled[i] =
+            shuffled[randomIndex];
+
+        shuffled[randomIndex] =
+            temporary;
     }
 
     return shuffled;
 }
 
 
+/*
+    MODULE SELECTION
+*/
+
 function renderStageSelection() {
     stageCards.innerHTML = "";
 
-    Object.keys(stages).forEach(function (key) {
-        const stage = stages[key];
+    Object.keys(stages).forEach(
+        function (key) {
 
-        const card =
-            document.createElement("article");
+            const stage =
+                stages[key];
 
-        card.classList.add("stage-card");
+            const card =
+                document.createElement(
+                    "article"
+                );
 
-        if (completedStages[key]) {
-            card.classList.add("completed");
-        }
+            card.classList.add(
+                "stage-card"
+            );
 
-        const heading =
-            document.createElement("h3");
-
-        heading.textContent =
-            "> " + stage.name.toUpperCase();
-
-        const description =
-            document.createElement("p");
-
-        description.textContent =
-            stage.description;
-
-        const status =
-            document.createElement("div");
-
-        status.classList.add("stage-status");
-
-        if (completedStages[key]) {
-            const result =
-                completedStages[key];
-
-            status.textContent =
-                "[COMPLETE] " +
-                result.accuracy +
-                "% ACCURACY";
-        } else {
-            status.textContent =
-                "[READY] 10 QUESTIONS";
-        }
-
-        const button =
-            document.createElement("button");
-
-        button.type = "button";
-
-        button.classList.add(
-            "terminal-button"
-        );
-
-        button.textContent =
-            completedStages[key]
-                ? "RUN AGAIN"
-                : "RUN MODULE";
-
-        button.addEventListener(
-            "click",
-            function () {
-                startStage(key);
+            if (
+                completedStages[key]
+            ) {
+                card.classList.add(
+                    "completed"
+                );
             }
-        );
 
-        card.appendChild(heading);
-        card.appendChild(description);
-        card.appendChild(status);
-        card.appendChild(button);
 
-        stageCards.appendChild(card);
-    });
+            const heading =
+                document.createElement(
+                    "h3"
+                );
+
+            heading.textContent =
+                "> " +
+                stage.name.toUpperCase();
+
+
+            const description =
+                document.createElement(
+                    "p"
+                );
+
+            description.textContent =
+                stage.description;
+
+
+            const status =
+                document.createElement(
+                    "div"
+                );
+
+            status.classList.add(
+                "stage-status"
+            );
+
+
+            if (
+                completedStages[key]
+            ) {
+                const result =
+                    completedStages[key];
+
+                status.textContent =
+                    "[COMPLETE] " +
+                    result.accuracy +
+                    "% ACCURACY";
+            } else {
+                status.textContent =
+                    "[READY] 10 QUESTIONS";
+            }
+
+
+            const button =
+                document.createElement(
+                    "button"
+                );
+
+            button.type =
+                "button";
+
+            button.classList.add(
+                "terminal-button"
+            );
+
+            button.textContent =
+                completedStages[key]
+                    ? "RUN AGAIN"
+                    : "RUN MODULE";
+
+
+            button.addEventListener(
+                "click",
+                function () {
+                    startStage(key);
+                }
+            );
+
+
+            card.appendChild(
+                heading
+            );
+
+            card.appendChild(
+                description
+            );
+
+            card.appendChild(
+                status
+            );
+
+            card.appendChild(
+                button
+            );
+
+            stageCards.appendChild(
+                card
+            );
+        }
+    );
 
     checkOverallCompletion();
 }
 
 
+/*
+    START MODULE
+*/
+
 function startStage(stageKey) {
-    currentStageKey = stageKey;
+    animationID++;
 
-    currentQuestionIndex = 0;
-    stageScore = 0;
-    stageStreak = 0;
-    longestStreak = 0;
-    correctAnswers = 0;
+    currentStageKey =
+        stageKey;
 
-    stageSelection.hidden = true;
-    stageResults.hidden = true;
-    overallResults.hidden = true;
+    currentQuestionIndex =
+        0;
 
-    gameBoard.hidden = false;
+    stageScore =
+        0;
+
+    stageStreak =
+        0;
+
+    longestStreak =
+        0;
+
+    correctAnswers =
+        0;
+
+
+    stageSelection.hidden =
+        true;
+
+    stageResults.hidden =
+        true;
+
+    overallResults.hidden =
+        true;
+
+    gameBoard.hidden =
+        false;
+
 
     stageName.textContent =
-        stages[stageKey].name.toUpperCase();
+        stages[stageKey]
+            .name
+            .toUpperCase();
+
 
     updateScoreboard();
+
     displayQuestion();
 }
 
 
-function displayQuestion() {
+/*
+    DISPLAY QUESTION WITH TYPING EFFECT
+*/
+
+async function displayQuestion() {
+    animationID++;
+
+    const thisAnimation =
+        animationID;
+
     const stage =
         stages[currentStageKey];
 
     const question =
-        stage.questions[currentQuestionIndex];
+        stage.questions[
+            currentQuestionIndex
+        ];
 
-    questionAnswered = false;
+
+    questionAnswered =
+        false;
+
 
     questionCategory.textContent =
         stage.name.toUpperCase() +
         " DIAGNOSTIC";
 
-    questionText.textContent =
-        question.question;
 
     questionNumberDisplay.textContent =
         (currentQuestionIndex + 1) +
         " / " +
         stage.questions.length;
 
+
     const progress =
-        (currentQuestionIndex /
-            stage.questions.length) *
+        (
+            currentQuestionIndex /
+            stage.questions.length
+        ) *
         100;
+
 
     progressBar.style.width =
         progress + "%";
 
+
     const answers =
         question.choices.map(
-            function (choice, index) {
+            function (
+                choice,
+                index
+            ) {
                 return {
                     text: choice,
+
                     correct:
                         index ===
                         question.answer
@@ -1289,65 +1482,132 @@ function displayQuestion() {
             }
         );
 
+
     displayedAnswers =
         shuffleArray(answers);
 
-    answerContainer.innerHTML = "";
 
-    displayedAnswers.forEach(
-        function (answer, index) {
+    questionText.textContent =
+        "";
 
-            const line =
-                document.createElement("div");
+    answerContainer.innerHTML =
+        "";
 
-            line.classList.add(
-                "answer-line"
-            );
-
-            const letter =
-                document.createElement("span");
-
-            letter.classList.add(
-                "answer-letter"
-            );
-
-            letter.textContent =
-                "[" +
-                answerLetters[index] +
-                "]";
-
-            const text =
-                document.createElement("span");
-
-            text.textContent =
-                " " + answer.text;
-
-            line.appendChild(letter);
-            line.appendChild(text);
-
-            answerContainer.appendChild(line);
-        }
-    );
-
-    feedback.textContent = "";
+    feedback.textContent =
+        "";
 
     feedback.className =
         "terminal-feedback";
 
-    lessonPanel.hidden = true;
-    nextButton.hidden = true;
+    lessonPanel.hidden =
+        true;
 
-    commandInput.disabled = false;
-    commandInput.value = "";
+    nextButton.hidden =
+        true;
+
+
+    commandInput.disabled =
+        true;
+
+    commandInput.value =
+        "";
+
+    commandInput.placeholder =
+        "Loading diagnostic...";
+
+
+    await typeText(
+        questionText,
+        question.question,
+        9,
+        thisAnimation
+    );
+
+
+    if (
+        thisAnimation !==
+        animationID
+    ) {
+        return;
+    }
+
+
+    await sleep(150);
+
+
+    for (
+        let index = 0;
+        index <
+        displayedAnswers.length;
+        index++
+    ) {
+        if (
+            thisAnimation !==
+            animationID
+        ) {
+            return;
+        }
+
+
+        const answer =
+            displayedAnswers[index];
+
+
+        const line =
+            document.createElement(
+                "div"
+            );
+
+        line.classList.add(
+            "answer-line"
+        );
+
+
+        answerContainer.appendChild(
+            line
+        );
+
+
+        const fullAnswer =
+            "[" +
+            answerLetters[index] +
+            "] " +
+            answer.text;
+
+
+        await typeText(
+            line,
+            fullAnswer,
+            5,
+            thisAnimation
+        );
+
+
+        await sleep(80);
+    }
+
+
+    if (
+        thisAnimation !==
+        animationID
+    ) {
+        return;
+    }
+
+
+    commandInput.disabled =
+        false;
 
     commandInput.placeholder =
         "Enter A, B, C, or D";
 
-    setTimeout(function () {
-        commandInput.focus();
-    }, 50);
+    commandInput.focus();
 }
 
+
+/*
+    COMMAND TERMINAL
+*/
 
 function submitCommand(command) {
     const normalized =
@@ -1355,51 +1615,80 @@ function submitCommand(command) {
             .trim()
             .toLowerCase();
 
-    if (normalized === "") {
+
+    if (
+        normalized === ""
+    ) {
         return;
     }
 
-    if (normalized === "bypass test") {
+
+    if (
+        normalized ===
+        "bypass test"
+    ) {
         activateBypass();
+
         return;
     }
 
-    if (normalized === "help") {
+
+    if (
+        normalized ===
+        "help"
+    ) {
         feedback.textContent =
-            "AVAILABLE COMMANDS: A, B, C, D | HELP";
+            "AVAILABLE COMMANDS: A, B, C, D | HELP | CLEAR";
 
         feedback.className =
             "terminal-feedback terminal-warning";
 
-        commandInput.value = "";
+        commandInput.value =
+            "";
 
         return;
     }
 
-    if (normalized === "clear") {
-        feedback.textContent = "";
-        commandInput.value = "";
+
+    if (
+        normalized ===
+        "clear"
+    ) {
+        feedback.textContent =
+            "";
+
+        commandInput.value =
+            "";
+
         return;
     }
 
-    if (questionAnswered) {
+
+    if (
+        questionAnswered
+    ) {
         feedback.textContent =
             "QUESTION ALREADY COMPLETE. SELECT CONTINUE.";
 
         feedback.className =
             "terminal-feedback terminal-warning";
 
-        commandInput.value = "";
+        commandInput.value =
+            "";
 
         return;
     }
+
 
     const selectedIndex =
         answerLetters.indexOf(
             normalized.toUpperCase()
         );
 
-    if (selectedIndex === -1) {
+
+    if (
+        selectedIndex === -1
+    ) {
         feedback.textContent =
             "'" +
             command +
@@ -1408,34 +1697,66 @@ function submitCommand(command) {
         feedback.className =
             "terminal-feedback incorrect-feedback";
 
-        commandInput.value = "";
+        commandInput.value =
+            "";
 
         return;
     }
 
-    evaluateAnswer(selectedIndex);
+
+    evaluateAnswer(
+        selectedIndex
+    );
 }
 
 
-function evaluateAnswer(selectedIndex) {
-    questionAnswered = true;
+/*
+    CHECK ANSWER AND ANIMATE RESPONSE
+*/
 
-    commandInput.disabled = true;
+async function evaluateAnswer(
+    selectedIndex
+) {
+    questionAnswered =
+        true;
+
+    commandInput.disabled =
+        true;
+
+    commandInput.value =
+        "";
+
+
+    const currentAnimation =
+        ++animationID;
+
 
     const question =
         stages[currentStageKey]
-            .questions[currentQuestionIndex];
+            .questions[
+                currentQuestionIndex
+            ];
+
 
     const selectedAnswer =
-        displayedAnswers[selectedIndex];
+        displayedAnswers[
+            selectedIndex
+        ];
+
 
     const answerLines =
-        answerContainer.querySelectorAll(
-            ".answer-line"
-        );
+        answerContainer
+            .querySelectorAll(
+                ".answer-line"
+            );
+
 
     answerLines.forEach(
-        function (line, index) {
+        function (
+            line,
+            index
+        ) {
+
             if (
                 displayedAnswers[index]
                     .correct
@@ -1447,68 +1768,171 @@ function evaluateAnswer(selectedIndex) {
         }
     );
 
-    if (selectedAnswer.correct) {
+
+    if (
+        selectedAnswer.correct
+    ) {
         stageStreak++;
 
         correctAnswers++;
 
-        if (stageStreak > longestStreak) {
+
+        if (
+            stageStreak >
+            longestStreak
+        ) {
             longestStreak =
                 stageStreak;
         }
 
+
         const streakBonus =
             Math.max(
                 0,
-                (stageStreak - 1) * 10
+                (stageStreak - 1) *
+                    10
             );
+
 
         stageScore +=
-            100 + streakBonus;
+            100 +
+            streakBonus;
 
-        feedback.textContent =
-            "[SUCCESS] CORRECT RESPONSE" +
-            (
-                streakBonus > 0
-                    ? " | +" +
-                      streakBonus +
-                      " STREAK BONUS"
-                    : ""
-            );
 
         feedback.className =
             "terminal-feedback correct-feedback";
+
+
+        const successMessage =
+            streakBonus > 0
+
+                ? "[SUCCESS] CORRECT RESPONSE | +100 POINTS | +" +
+                  streakBonus +
+                  " STREAK BONUS"
+
+                : "[SUCCESS] CORRECT RESPONSE | +100 POINTS";
+
+
+        await typeText(
+            feedback,
+            successMessage,
+            12,
+            currentAnimation
+        );
+
     } else {
-        stageStreak = 0;
+        stageStreak =
+            0;
 
-        answerLines[selectedIndex]
-            .classList.add("incorrect");
 
-        feedback.textContent =
-            "[FAILED] INCORRECT RESPONSE - REVIEW DIAGNOSTIC REPORT";
+        answerLines[
+            selectedIndex
+        ].classList.add(
+            "incorrect"
+        );
+
 
         feedback.className =
             "terminal-feedback incorrect-feedback";
+
+
+        await typeText(
+            feedback,
+            "[FAILED] INCORRECT RESPONSE - REVIEW DIAGNOSTIC REPORT",
+            12,
+            currentAnimation
+        );
     }
 
-    checkType.textContent =
-        question.type;
 
-    whyText.textContent =
-        question.why;
+    if (
+        currentAnimation !==
+        animationID
+    ) {
+        return;
+    }
 
-    howText.textContent =
-        question.how;
-
-    nextStepText.textContent =
-        question.next;
-
-    lessonPanel.hidden = false;
-    nextButton.hidden = false;
 
     updateScoreboard();
+
+
+    await sleep(200);
+
+
+    lessonPanel.hidden =
+        false;
+
+
+    checkType.textContent =
+        "";
+
+    whyText.textContent =
+        "";
+
+    howText.textContent =
+        "";
+
+    nextStepText.textContent =
+        "";
+
+
+    await typeText(
+        checkType,
+        question.type,
+        6,
+        currentAnimation
+    );
+
+
+    await sleep(100);
+
+
+    await typeText(
+        whyText,
+        question.why,
+        4,
+        currentAnimation
+    );
+
+
+    await sleep(100);
+
+
+    await typeText(
+        howText,
+        question.how,
+        4,
+        currentAnimation
+    );
+
+
+    await sleep(100);
+
+
+    await typeText(
+        nextStepText,
+        question.next,
+        4,
+        currentAnimation
+    );
+
+
+    if (
+        currentAnimation !==
+        animationID
+    ) {
+        return;
+    }
+
+
+    nextButton.hidden =
+        false;
 }
 
+
+/*
+    SCOREBOARD
+*/
 
 function updateScoreboard() {
     scoreDisplay.textContent =
@@ -1522,12 +1946,20 @@ function updateScoreboard() {
 }
 
 
+/*
+    NEXT QUESTION
+*/
+
 function nextQuestion() {
+    animationID++;
+
     currentQuestionIndex++;
+
 
     const totalQuestions =
         stages[currentStageKey]
             .questions.length;
+
 
     if (
         currentQuestionIndex <
@@ -1540,12 +1972,21 @@ function nextQuestion() {
 }
 
 
+/*
+    FINISH MODULE
+*/
+
 function finishStage() {
+    animationID++;
+
+
     const stage =
         stages[currentStageKey];
 
+
     const totalQuestions =
         stage.questions.length;
+
 
     const accuracy =
         Math.round(
@@ -1556,19 +1997,36 @@ function finishStage() {
             100
         );
 
+
     completedStages[
         currentStageKey
     ] = {
-        name: stage.name,
-        score: stageScore,
-        correct: correctAnswers,
-        total: totalQuestions,
-        accuracy: accuracy,
-        bestStreak: longestStreak
+        name:
+            stage.name,
+
+        score:
+            stageScore,
+
+        correct:
+            correctAnswers,
+
+        total:
+            totalQuestions,
+
+        accuracy:
+            accuracy,
+
+        bestStreak:
+            longestStreak
     };
 
-    gameBoard.hidden = true;
-    stageResults.hidden = false;
+
+    gameBoard.hidden =
+        true;
+
+    stageResults.hidden =
+        false;
+
 
     document.getElementById(
         "stageResultTitle"
@@ -1576,10 +2034,12 @@ function finishStage() {
         stage.name.toUpperCase() +
         " MODULE COMPLETE";
 
+
     document.getElementById(
         "stageFinalScore"
     ).textContent =
         stageScore;
+
 
     document.getElementById(
         "stageCorrect"
@@ -1588,15 +2048,19 @@ function finishStage() {
         " / " +
         totalQuestions;
 
+
     document.getElementById(
         "stageAccuracy"
     ).textContent =
-        accuracy + "%";
+        accuracy +
+        "%";
+
 
     document.getElementById(
         "stageBestStreak"
     ).textContent =
         longestStreak;
+
 
     document.getElementById(
         "stageRank"
@@ -1607,20 +2071,34 @@ function finishStage() {
 }
 
 
-function determineStageRank(accuracy) {
-    if (accuracy >= 90) {
+/*
+    MODULE RANK
+*/
+
+function determineStageRank(
+    accuracy
+) {
+    if (
+        accuracy >= 90
+    ) {
         return "IT SPECIALIST";
     }
 
-    if (accuracy >= 80) {
+    if (
+        accuracy >= 80
+    ) {
         return "ADVANCED TECHNICIAN";
     }
 
-    if (accuracy >= 70) {
+    if (
+        accuracy >= 70
+    ) {
         return "TECHNICIAN";
     }
 
-    if (accuracy >= 60) {
+    if (
+        accuracy >= 60
+    ) {
         return "JUNIOR TECHNICIAN";
     }
 
@@ -1628,47 +2106,83 @@ function determineStageRank(accuracy) {
 }
 
 
-function returnToStages() {
-    gameBoard.hidden = true;
-    stageResults.hidden = true;
+/*
+    RETURN TO MODULE SELECTION
+*/
 
-    stageSelection.hidden = false;
+function returnToStages() {
+    animationID++;
+
+
+    gameBoard.hidden =
+        true;
+
+    stageResults.hidden =
+        true;
+
+    stageSelection.hidden =
+        false;
+
 
     renderStageSelection();
 }
 
 
+/*
+    CHECK IF ALL MODULES ARE COMPLETE
+*/
+
 function checkOverallCompletion() {
     const stageKeys =
         Object.keys(stages);
 
+
     const completedKeys =
-        Object.keys(completedStages);
+        Object.keys(
+            completedStages
+        );
+
 
     if (
         completedKeys.length !==
         stageKeys.length
     ) {
-        overallResults.hidden = true;
+        overallResults.hidden =
+            true;
+
         return;
     }
+
 
     showOverallResults();
 }
 
 
+/*
+    FINAL RESULTS
+*/
+
 function showOverallResults() {
-    overallResults.hidden = false;
+    overallResults.hidden =
+        false;
+
 
     const container =
         document.getElementById(
             "overallStageResults"
         );
 
-    container.innerHTML = "";
 
-    let totalCorrect = 0;
-    let totalQuestions = 0;
+    container.innerHTML =
+        "";
+
+
+    let totalCorrect =
+        0;
+
+    let totalQuestions =
+        0;
+
 
     Object.keys(stages).forEach(
         function (key) {
@@ -1676,40 +2190,51 @@ function showOverallResults() {
             const result =
                 completedStages[key];
 
+
             totalCorrect +=
                 result.correct;
 
             totalQuestions +=
                 result.total;
 
+
             const row =
                 document.createElement(
                     "div"
                 );
 
+
             row.classList.add(
                 "overall-stage-row"
             );
+
 
             row.innerHTML =
                 "<strong>" +
                 result.name.toUpperCase() +
                 "</strong>" +
+
                 "<span>" +
                 result.correct +
                 "/" +
                 result.total +
                 " CORRECT</span>" +
+
                 "<span>" +
                 result.accuracy +
                 "%</span>" +
+
                 "<span>STREAK: " +
                 result.bestStreak +
                 "</span>";
 
-            container.appendChild(row);
+
+            container.appendChild(
+                row
+            );
         }
     );
+
 
     const overallAccuracyValue =
         Math.round(
@@ -1720,11 +2245,13 @@ function showOverallResults() {
             100
         );
 
+
     document.getElementById(
         "overallAccuracy"
     ).textContent =
         overallAccuracyValue +
         "%";
+
 
     document.getElementById(
         "overallRank"
@@ -1735,20 +2262,34 @@ function showOverallResults() {
 }
 
 
-function determineOverallRank(accuracy) {
-    if (accuracy >= 95) {
+/*
+    FINAL RANK
+*/
+
+function determineOverallRank(
+    accuracy
+) {
+    if (
+        accuracy >= 95
+    ) {
         return "SENIOR IT SPECIALIST";
     }
 
-    if (accuracy >= 90) {
+    if (
+        accuracy >= 90
+    ) {
         return "ADVANCED IT TECHNICIAN";
     }
 
-    if (accuracy >= 80) {
+    if (
+        accuracy >= 80
+    ) {
         return "IT TECHNICIAN";
     }
 
-    if (accuracy >= 70) {
+    if (
+        accuracy >= 70
+    ) {
         return "JUNIOR IT TECHNICIAN";
     }
 
@@ -1756,85 +2297,162 @@ function determineOverallRank(accuracy) {
 }
 
 
-/* Hidden Easter Egg */
+/*
+    SECRET EASTER EGG
+*/
 
-function activateBypass() {
-    commandInput.disabled = true;
+async function activateBypass() {
+    animationID++;
+
+    const bypassAnimation =
+        animationID;
+
+
+    commandInput.disabled =
+        true;
+
+    questionAnswered =
+        true;
+
 
     feedback.className =
         "terminal-feedback correct-feedback";
 
-    feedback.innerHTML =
-        "[OVERRIDE ACCEPTED]<br>" +
-        "Authenticating administrator...<br>" +
-        "Disabling assessment safeguards...<br>" +
-        "Injecting technician credentials...<br>" +
-        "ACCESS GRANTED.";
+
+    await typeSystemMessages(
+        feedback,
+        [
+            "> BYPASS TEST",
+            "[OVERRIDE REQUEST DETECTED]",
+            "Authenticating administrator...",
+            "Access token accepted.",
+            "Disabling assessment safeguards...",
+            "Injecting technician credentials...",
+            "Completing training modules...",
+            "[ACCESS GRANTED]"
+        ],
+        15
+    );
+
+
+    if (
+        bypassAnimation !==
+        animationID
+    ) {
+        return;
+    }
+
 
     Object.keys(stages).forEach(
         function (key) {
+
             completedStages[key] = {
-                name: stages[key].name,
-                score: 1337,
-                correct: 10,
-                total: 10,
-                accuracy: 100,
-                bestStreak: 10
+                name:
+                    stages[key].name,
+
+                score:
+                    1337,
+
+                correct:
+                    10,
+
+                total:
+                    10,
+
+                accuracy:
+                    100,
+
+                bestStreak:
+                    10
             };
         }
     );
 
-    setTimeout(function () {
-        gameBoard.hidden = true;
-        stageResults.hidden = true;
-        stageSelection.hidden = false;
 
-        renderStageSelection();
+    await sleep(500);
 
-        overallResults.hidden = false;
 
+    gameBoard.hidden =
+        true;
+
+    stageResults.hidden =
+        true;
+
+    stageSelection.hidden =
+        false;
+
+
+    renderStageSelection();
+
+
+    overallResults.hidden =
+        false;
+
+
+    document.getElementById(
+        "overallAccuracy"
+    ).textContent =
+        "100%";
+
+
+    document.getElementById(
+        "overallRank"
+    ).textContent =
+        "ROOT ADMINISTRATOR";
+
+
+    const previousMessage =
         document.getElementById(
-            "overallAccuracy"
-        ).textContent = "100%";
-
-        document.getElementById(
-            "overallRank"
-        ).textContent =
-            "ROOT ADMINISTRATOR";
-
-        const oldMessage =
-            document.getElementById(
-                "bypassMessage"
-            );
-
-        if (oldMessage) {
-            oldMessage.remove();
-        }
-
-        const message =
-            document.createElement("div");
-
-        message.id = "bypassMessage";
-
-        message.classList.add(
-            "bypass-screen"
+            "bypassMessage"
         );
 
-        message.innerHTML =
-            "&gt; BYPASS TEST<br>" +
-            "&gt; SYSTEM OVERRIDE SUCCESSFUL<br>" +
-            "&gt; ALL TRAINING MODULES COMPLETE<br>" +
-            "&gt; USER PRIVILEGE: ROOT ADMINISTRATOR";
 
-        overallResults.prepend(message);
-    }, 900);
+    if (
+        previousMessage
+    ) {
+        previousMessage.remove();
+    }
+
+
+    const message =
+        document.createElement(
+            "div"
+        );
+
+
+    message.id =
+        "bypassMessage";
+
+
+    message.classList.add(
+        "bypass-screen"
+    );
+
+
+    message.innerHTML =
+        "&gt; SYSTEM OVERRIDE SUCCESSFUL<br>" +
+        "&gt; ASSESSMENT STATUS: BYPASSED<br>" +
+        "&gt; ALL TRAINING MODULES: COMPLETE<br>" +
+        "&gt; ACCESS LEVEL: ROOT ADMINISTRATOR";
+
+
+    overallResults.prepend(
+        message
+    );
 }
 
+
+/*
+    KEYBOARD INPUT
+*/
 
 commandInput.addEventListener(
     "keydown",
     function (event) {
-        if (event.key === "Enter") {
+
+        if (
+            event.key === "Enter"
+        ) {
             submitCommand(
                 commandInput.value
             );
@@ -1842,6 +2460,10 @@ commandInput.addEventListener(
     }
 );
 
+
+/*
+    BUTTON EVENTS
+*/
 
 nextButton.addEventListener(
     "click",
@@ -1870,5 +2492,9 @@ replayStageButton.addEventListener(
     }
 );
 
+
+/*
+    INITIALIZE GAME
+*/
 
 renderStageSelection();
