@@ -1,7 +1,6 @@
 const stages = {
     networking: {
         name: "Networking",
-
         description:
             "Diagnose connectivity, addressing, Wi-Fi, DNS, and common network problems.",
 
@@ -45,8 +44,7 @@ const stages = {
 
                 answer: 0,
 
-                type:
-                    "Hardware Check",
+                type: "Hardware Check",
 
                 why:
                     "No link light can indicate that the computer is not establishing a physical connection with the network.",
@@ -267,7 +265,6 @@ const stages = {
             }
         ]
     },
-
 
     hardware: {
         name:
@@ -539,7 +536,6 @@ const stages = {
         ]
     },
 
-
     operatingSystems: {
         name:
             "Operating Systems",
@@ -809,7 +805,6 @@ const stages = {
             }
         ]
     },
-
 
     peripherals: {
         name:
@@ -1083,6 +1078,10 @@ const stages = {
 };
 
 
+/*
+    PAGE ELEMENTS
+*/
+
 const stageSelection =
     document.getElementById("stageSelection");
 
@@ -1165,6 +1164,10 @@ const overallRankArt =
     document.getElementById("overallRankArt");
 
 
+/*
+    GAME STATE
+*/
+
 let currentStageKey = null;
 let currentQuestionIndex = 0;
 
@@ -1189,15 +1192,30 @@ const answerLetters = [
 
 
 /*
-    ASCII RANK SYSTEM
+    ASCII ART ASSIGNMENTS
+
+    These mappings are deliberately explicit so
+    each score rank always receives the correct face.
 */
 
 const rankArtIds = {
+
+    /*
+        Lowest Rank
+        Goofy full-body figure
+    */
+
     "TECHNICIAN IN TRAINING":
         "art-training",
 
     "IT TECHNICIAN IN TRAINING":
         "art-training",
+
+
+    /*
+        Junior Rank
+        Cat
+    */
 
     "JUNIOR TECHNICIAN":
         "art-junior",
@@ -1205,11 +1223,23 @@ const rankArtIds = {
     "JUNIOR IT TECHNICIAN":
         "art-junior",
 
+
+    /*
+        Technician Rank
+        Gnome Face
+    */
+
     "TECHNICIAN":
         "art-technician",
 
     "IT TECHNICIAN":
         "art-technician",
+
+
+    /*
+        Advanced Rank
+        Serious Operator
+    */
 
     "ADVANCED TECHNICIAN":
         "art-advanced",
@@ -1217,40 +1247,64 @@ const rankArtIds = {
     "ADVANCED IT TECHNICIAN":
         "art-advanced",
 
+
+    /*
+        IT Specialist
+        Robed Figure
+    */
+
     "IT SPECIALIST":
         "art-specialist",
 
+
+    /*
+        Highest Normal Rank
+        Viking / Sword Figure
+    */
+
     "SENIOR IT SPECIALIST":
         "art-senior",
+
+
+    /*
+        Secret Rank ONLY
+        Giant Dollar-Sign Face
+    */
 
     "ROOT ADMINISTRATOR":
         "art-root"
 };
 
 
+/*
+    GET CORRECT ASCII ART
+*/
+
 function getRankArt(rank) {
-    const id =
+    const artID =
         rankArtIds[rank];
 
-    if (!id) {
+    if (!artID) {
         return "[ ASCII PROFILE UNAVAILABLE ]";
     }
 
-    const element =
-        document.getElementById(id);
+    const artElement =
+        document.getElementById(
+            artID
+        );
 
-    if (!element) {
+    if (!artElement) {
         return "[ ASCII PROFILE UNAVAILABLE ]";
     }
 
-    return element.textContent
+    return artElement.textContent
         .replace(/^\n/, "")
         .replace(/\n\s*$/, "");
 }
 
 
 /*
-    TERMINAL ANIMATION
+    ANIMATION HELPERS
 */
 
 function sleep(milliseconds) {
@@ -1279,7 +1333,8 @@ async function typeText(
         character++
     ) {
         if (
-            animationNumber !== animationID
+            animationNumber !==
+            animationID
         ) {
             return;
         }
@@ -1305,19 +1360,14 @@ async function typeArt(
         character++
     ) {
         if (
-            animationNumber !== animationID
+            animationNumber !==
+            animationID
         ) {
             return;
         }
 
         element.textContent +=
             art[character];
-
-        /*
-            New lines get a tiny pause so the
-            image feels like the terminal is
-            drawing it line-by-line.
-        */
 
         if (
             art[character] === "\n"
@@ -1344,15 +1394,20 @@ async function typeSystemMessages(
         messageIndex++
     ) {
         if (
-            animationNumber !== animationID
+            animationNumber !==
+            animationID
         ) {
             return;
         }
 
         const line =
-            document.createElement("div");
+            document.createElement(
+                "div"
+            );
 
-        element.appendChild(line);
+        element.appendChild(
+            line
+        );
 
         await typeText(
             line,
@@ -1375,8 +1430,11 @@ function shuffleArray(array) {
         [...array];
 
     for (
-        let i = shuffled.length - 1;
+        let i =
+            shuffled.length - 1;
+
         i > 0;
+
         i--
     ) {
         const randomIndex =
@@ -1400,11 +1458,12 @@ function shuffleArray(array) {
 
 
 /*
-    MODULE SELECT SCREEN
+    MODULE SELECTION
 */
 
 function renderStageSelection() {
-    stageCards.innerHTML = "";
+    stageCards.innerHTML =
+        "";
 
     Object.keys(stages).forEach(
         function (key) {
@@ -1471,7 +1530,9 @@ function renderStageSelection() {
                     "[COMPLETE] " +
                     result.accuracy +
                     "% ACCURACY";
+
             } else {
+
                 status.textContent =
                     "[READY] 10 QUESTIONS";
             }
@@ -1595,7 +1656,7 @@ function startStage(stageKey) {
 async function displayQuestion() {
     animationID++;
 
-    const thisAnimation =
+    const currentAnimation =
         animationID;
 
 
@@ -1654,7 +1715,9 @@ async function displayQuestion() {
 
 
     displayedAnswers =
-        shuffleArray(answers);
+        shuffleArray(
+            answers
+        );
 
 
     questionText.textContent =
@@ -1690,12 +1753,12 @@ async function displayQuestion() {
         questionText,
         question.question,
         9,
-        thisAnimation
+        currentAnimation
     );
 
 
     if (
-        thisAnimation !==
+        currentAnimation !==
         animationID
     ) {
         return;
@@ -1707,11 +1770,14 @@ async function displayQuestion() {
 
     for (
         let index = 0;
-        index < displayedAnswers.length;
+
+        index <
+        displayedAnswers.length;
+
         index++
     ) {
         if (
-            thisAnimation !==
+            currentAnimation !==
             animationID
         ) {
             return;
@@ -1748,7 +1814,7 @@ async function displayQuestion() {
             line,
             fullAnswer,
             5,
-            thisAnimation
+            currentAnimation
         );
 
 
@@ -1757,7 +1823,7 @@ async function displayQuestion() {
 
 
     if (
-        thisAnimation !==
+        currentAnimation !==
         animationID
     ) {
         return;
@@ -1775,7 +1841,7 @@ async function displayQuestion() {
 
 
 /*
-    COMMAND INPUT
+    TERMINAL COMMANDS
 */
 
 function submitCommand(command) {
@@ -1793,7 +1859,7 @@ function submitCommand(command) {
 
 
     /*
-        Secret Easter Egg
+        SECRET COMMAND
     */
 
     if (
@@ -2103,7 +2169,7 @@ async function evaluateAnswer(
 
 
 /*
-    SCOREBOARD
+    SCORE DISPLAY
 */
 
 function updateScoreboard() {
@@ -2140,13 +2206,14 @@ function nextQuestion() {
         displayQuestion();
 
     } else {
+
         finishStage();
     }
 }
 
 
 /*
-    STAGE COMPLETE
+    FINISH MODULE
 */
 
 async function finishStage() {
@@ -2266,7 +2333,27 @@ async function finishStage() {
 
 
 /*
-    STAGE ACCESS LEVELS
+    STAGE SCORE RANKS
+
+    0-59:
+    Technician in Training
+    Full-body ASCII
+
+    60-69:
+    Junior Technician
+    Cat ASCII
+
+    70-79:
+    Technician
+    Gnome ASCII
+
+    80-89:
+    Advanced Technician
+    Operator ASCII
+
+    90-100:
+    IT Specialist
+    Robed ASCII
 */
 
 function determineStageRank(
@@ -2278,11 +2365,13 @@ function determineStageRank(
         return "IT SPECIALIST";
     }
 
+
     if (
         accuracy >= 80
     ) {
         return "ADVANCED TECHNICIAN";
     }
+
 
     if (
         accuracy >= 70
@@ -2290,18 +2379,20 @@ function determineStageRank(
         return "TECHNICIAN";
     }
 
+
     if (
         accuracy >= 60
     ) {
         return "JUNIOR TECHNICIAN";
     }
 
+
     return "TECHNICIAN IN TRAINING";
 }
 
 
 /*
-    RETURN TO MODULE SELECT
+    BACK TO MODULES
 */
 
 function returnToStages() {
@@ -2314,6 +2405,9 @@ function returnToStages() {
     stageResults.hidden =
         true;
 
+    overallResults.hidden =
+        true;
+
     stageSelection.hidden =
         false;
 
@@ -2323,7 +2417,7 @@ function returnToStages() {
 
 
 /*
-    CHECK FOR FULL GAME COMPLETION
+    CHECK FULL GAME COMPLETION
 */
 
 function checkOverallCompletion() {
@@ -2353,10 +2447,16 @@ function checkOverallCompletion() {
 
 
 /*
-    FINAL REPORT
+    FINAL RESULTS
+
+    forcedRank exists specifically so
+    ROOT ADMINISTRATOR cannot accidentally
+    become Senior IT Specialist.
 */
 
-async function showOverallResults() {
+async function showOverallResults(
+    forcedRank = null
+) {
     overallResults.hidden =
         false;
 
@@ -2444,10 +2544,16 @@ async function showOverallResults() {
         );
 
 
+    /*
+        ROOT skips normal rank calculation.
+    */
+
     const rank =
-        determineOverallRank(
-            overallAccuracyValue
-        );
+        forcedRank !== null
+            ? forcedRank
+            : determineOverallRank(
+                overallAccuracyValue
+            );
 
 
     document.getElementById(
@@ -2479,7 +2585,24 @@ async function showOverallResults() {
 
 
 /*
-    FINAL ACCESS LEVELS
+    FINAL GAME RANKS
+
+    Below 70:
+    Training Face
+
+    70-79:
+    Junior / Cat
+
+    80-89:
+    Technician / Gnome
+
+    90-94:
+    Advanced / Operator
+
+    95-100:
+    Senior IT Specialist / Viking
+
+    ROOT is NEVER returned here.
 */
 
 function determineOverallRank(
@@ -2491,11 +2614,13 @@ function determineOverallRank(
         return "SENIOR IT SPECIALIST";
     }
 
+
     if (
         accuracy >= 90
     ) {
         return "ADVANCED IT TECHNICIAN";
     }
+
 
     if (
         accuracy >= 80
@@ -2503,18 +2628,27 @@ function determineOverallRank(
         return "IT TECHNICIAN";
     }
 
+
     if (
         accuracy >= 70
     ) {
         return "JUNIOR IT TECHNICIAN";
     }
 
+
     return "IT TECHNICIAN IN TRAINING";
 }
 
 
 /*
-    SECRET BYPASS TEST
+    SECRET EASTER EGG
+
+    This path NEVER calls the normal
+    score ranking function.
+
+    Therefore:
+    ROOT ADMINISTRATOR
+    always gets art-root.
 */
 
 async function activateBypass() {
@@ -2560,6 +2694,10 @@ async function activateBypass() {
     }
 
 
+    /*
+        Set every module to complete.
+    */
+
     Object.keys(stages).forEach(
         function (key) {
 
@@ -2589,6 +2727,10 @@ async function activateBypass() {
     await sleep(500);
 
 
+    /*
+        Hide normal game screens.
+    */
+
     gameBoard.hidden =
         true;
 
@@ -2596,27 +2738,16 @@ async function activateBypass() {
         true;
 
     stageSelection.hidden =
-        false;
-
-
-    renderStageSelection();
-
+        true;
 
     overallResults.hidden =
         false;
 
 
-    document.getElementById(
-        "overallAccuracy"
-    ).textContent =
-        "100%";
-
-
-    document.getElementById(
-        "overallRank"
-    ).textContent =
-        "ROOT ADMINISTRATOR";
-
+    /*
+        Remove older bypass message
+        if Easter egg was already used.
+    */
 
     const previousMessage =
         document.getElementById(
@@ -2658,25 +2789,21 @@ async function activateBypass() {
     );
 
 
-    overallRankArt.textContent =
-        "";
+    /*
+        FORCE ROOT.
 
+        This completely bypasses
+        Senior IT Specialist.
+    */
 
-    await sleep(350);
-
-
-    await typeArt(
-        overallRankArt,
-        getRankArt(
-            "ROOT ADMINISTRATOR"
-        ),
-        bypassAnimation
+    await showOverallResults(
+        "ROOT ADMINISTRATOR"
     );
 }
 
 
 /*
-    KEYBOARD INPUT
+    ENTER KEY
 */
 
 commandInput.addEventListener(
@@ -2695,7 +2822,7 @@ commandInput.addEventListener(
 
 
 /*
-    BUTTONS
+    BUTTON EVENTS
 */
 
 nextButton.addEventListener(
@@ -2727,7 +2854,7 @@ replayStageButton.addEventListener(
 
 
 /*
-    START GAME
+    START
 */
 
 renderStageSelection();
